@@ -43,7 +43,7 @@ function update(dt) {
 }
 
 function drawTopBar(withBack) {
-  if (withBack) drawRoundBtn(58, 58, 36, C.mint, 'back');
+  if (withBack) drawRoundBtn(130, 58, 36, C.mint, 'back');
   drawStars(stars, 760, 58);
   ctx.save();
   ctx.restore();
