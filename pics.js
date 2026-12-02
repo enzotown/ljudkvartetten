@@ -83,21 +83,36 @@ const PICS = {
     tri(14, 86, 34, 92, 22, 74, '#7bcbb6');
   },
   boll: function () {
+    // a football: white with black pentagons, the middle one whole, the rest cut by the edge
     circle(50, 52, 32, '#fffaf3');
+    ctx.save(); ctx.beginPath(); ctx.arc(50, 52, 32, 0, 6.3); ctx.clip();
+    const penta = function (cx, cy, r, rot) {
+      ctx.fillStyle = '#3b3a44'; ctx.beginPath();
+      for (let i = 0; i < 5; i++) { const a = rot + i * Math.PI * 2 / 5; ctx.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r); }
+      ctx.closePath(); ctx.fill();
+    };
+    penta(50, 52, 12, -Math.PI / 2);
+    ctx.strokeStyle = '#3b3a44'; ctx.lineWidth = 2;
+    for (let i = 0; i < 5; i++) {
+      const a = -Math.PI / 2 + i * Math.PI * 2 / 5;
+      ctx.beginPath(); ctx.moveTo(50 + Math.cos(a) * 11, 52 + Math.sin(a) * 11); ctx.lineTo(50 + Math.cos(a) * 32, 52 + Math.sin(a) * 32); ctx.stroke();
+      penta(50 + Math.cos(a + Math.PI / 5) * 31, 52 + Math.sin(a + Math.PI / 5) * 34, 10, a + Math.PI / 5);
+    }
+    ctx.restore();
     ctx.strokeStyle = '#4a3f39'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(50, 52, 32, 0, 6.3); ctx.stroke();
-    circle(50, 52, 11, '#4a3f39');
-    tri(40, 26, 60, 26, 50, 38, '#4a3f39');
-    tri(18, 60, 30, 74, 16, 76, '#4a3f39');
-    tri(82, 60, 70, 74, 84, 76, '#4a3f39');
   },
   troll: function () {
+    // a troll: big ears, a tuft of hair, a big nose and a tail with a tuft
+    line(76, 74, 92, 82, '#5a9a68', 4); circle(93, 82, 5, '#7a5a3a');
+    tri(22, 46, 4, 30, 24, 62, '#6fae7b'); tri(78, 46, 96, 30, 76, 62, '#6fae7b');
     circle(50, 56, 30, '#7fbf8a');
-    circle(50, 60, 13, '#e3c894');
-    circle(38, 40, 7, '#ffd44d'); circle(62, 40, 7, '#ffd44d');
-    circle(38, 40, 3, '#3b3a44'); circle(62, 40, 3, '#3b3a44');
-    ctx.fillStyle = '#4f8a5c';
-    ctx.beginPath(); ctx.moveTo(24, 34); ctx.quadraticCurveTo(34, 8, 52, 24); ctx.quadraticCurveTo(66, 6, 78, 34); ctx.fill();
-    circle(43, 86, 5, '#e3c894'); circle(57, 86, 5, '#e3c894');
+    ctx.fillStyle = '#7a5a3a';
+    ctx.beginPath(); ctx.moveTo(36, 30); ctx.quadraticCurveTo(38, 4, 50, 18); ctx.quadraticCurveTo(56, 2, 64, 30); ctx.quadraticCurveTo(50, 22, 36, 30); ctx.fill();
+    circle(40, 46, 5, '#fffaf3'); circle(60, 46, 5, '#fffaf3');
+    circle(41, 47, 2.6, '#3b3a44'); circle(59, 47, 2.6, '#3b3a44');
+    ellipse(50, 61, 10, 12, '#4f8a5c'); circle(46, 56, 3, '#9fd3a8');
+    ctx.strokeStyle = '#3b3a44'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(50, 74, 7, 0.2 * Math.PI, 0.8 * Math.PI); ctx.stroke();
+    circle(43, 88, 5, '#5a9a68'); circle(57, 88, 5, '#5a9a68');
   },
   gris: function () {
     ellipse(46, 58, 34, 24, '#f0a8bb');
