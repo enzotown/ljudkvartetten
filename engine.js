@@ -88,16 +88,20 @@ function stopSay() {
   curSay = null; speaking = false;
 }
 
-// say(key) lägger rösten sist i kön. say(key, {now:true}) avbryter det som spelas
-// och spelar genast — så att beröm och "nej" hörs direkt, även om barnet svarar
-// innan frågan hunnit spelas klart.
+// say(key) lägger rösten sist i kön. Ingen rad klipps av: det som spelas talar
+// alltid klart. say(key, {now:true}) (beröm, "nej") släpper det som väntar och
+// spelas närmast efter. Högst 2 rader väntar, aldrig samma rad två gånger i rad.
+// stopSay() (tillbaka till menyn) stoppar och tömmer kön.
 function say(key, opts) {
   opts = opts || {};
   const a = snd[key];
   if (!a) return;
-  if (opts.now) { stopSay(); playSay(a); return; }
-  if (speakQueue.length >= 2) speakQueue.shift();   // gamla rader hinner aldrig fram
-  speakQueue.push(a);
+  if (opts.now) speakQueue.length = 0;
+  const last = speakQueue.length ? speakQueue[speakQueue.length - 1] : curSay;
+  if (last !== a) {
+    if (speakQueue.length >= 2) speakQueue.shift();   // gamla rader hinner aldrig fram
+    speakQueue.push(a);
+  }
   if (!speaking) nextSay();
 }
 
@@ -132,6 +136,7 @@ function startSay(a) {
 }
 
 function nextSay() {
+  if (speaking) return;   // en rad spelar redan (t.ex. startad under pausen efter förra raden)
   const a = speakQueue.shift();
   if (!a) { speaking = false; return; }
   playSay(a);

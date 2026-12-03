@@ -204,6 +204,8 @@ function drawDone() {
 }
 
 function draw() {
+  /* töm hela ytan först: utanför spelplanen (smal skärm) blev annars spår kvar av konfetti och kort */
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = C.sky2; ctx.fillRect(0, 0, cv.width, cv.height); ctx.restore();
   if (screen === 'menu') drawMenu();
   else if (screen === 'rimma') drawRimma();
   else if (screen === 'stavelse') drawStavelse();

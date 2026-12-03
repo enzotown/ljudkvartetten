@@ -1,5 +1,5 @@
 // Offline-cache: appen fungerar efter första besöket, även utan nät.
-const CACHE = 'marre-ljudkvartetten-v6';
+const CACHE = 'marre-ljudkvartetten-v7'
 const ASSETS = ["sma-ljud.js", "app.js", "art.js", "art2.js", "data.js", "engine.js", "icon-180.png", "icon-192.png", "icon-512.png", "index.html", "kotten.js", "loop.js", "pics.js", "pics2.js"];
 
 self.addEventListener('install', (e) => {
