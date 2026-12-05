@@ -31,7 +31,7 @@ Stavelser: sol, mus, boll, hatt (1), kaka, blomma, bilar (2), kaninen, fjärilen
 `pics.js`+`pics2.js` (ritade bilder, inga emoji — fungerar likadant på alla enheter),
 `art.js`+`art2.js` (kort, korgar, Kotten), `app.js` (skärmar och inmatning), `loop.js` (spelvarv).
 
-Rösten är förinspelad (edge-tts, sv-SE-SofieNeural) i `snd/` — 18 ord, 6 frågor och 4
+Rösten är förinspelad i `snd/` (orden och frågorna med OmniVoice, berömfraserna med Malin, ElevenLabs) — 18 ord, 6 frågor och 4
 berömfraser. Det gör upplevelsen identisk på alla enheter och kräver ingen nätverksröst.
 
 ## Tillgänglighet
