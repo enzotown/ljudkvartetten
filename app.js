@@ -2,6 +2,10 @@
 let screen = 'menu', stars = 0, round = 0, time = 0;
 let rim = null, syl = null, ljud = null, fly = null, flash = 0, mood = 'calm';
 
+// Skolappar's snippet (kotten.js from skolappar.org): anonymous counts of rounds for class mode
+const report = (name, value) => window.skolappar?.event(name, value);
+let firstTry = 0; // questions in this game right at the first try
+
 function toMenu() {
   screen = 'menu'; rim = null; syl = null; ljud = null; fly = null; round = 0;
   stopSay();
@@ -9,12 +13,13 @@ function toMenu() {
 
 function startRimma() {
   screen = 'rimma'; round = 0; rim = null; syl = null; fly = null;
+  firstTry = 0; report('round_start');
   nextRimma();
 }
 
 function nextRimma() {
   round++;
-  if (round > 6) { screen = 'done'; mood = 'happy'; chime(); say('p-bra', { now: true }); return; }
+  if (round > 6) { if (screen !== 'done') report('round_done', Math.round(firstTry * 100 / 6)); screen = 'done'; mood = 'happy'; chime(); say('p-bra', { now: true }); return; }
   const pairs = shuffle(PAIRS.slice());
   const pair = pairs[0];
   const target = pair[0], answer = pair[1];
@@ -33,11 +38,13 @@ function pickRimma(i) {
   const w = rim.choices[i];
   if (w === rim.answer) {
     rim.solved = true; rim.solvedT = 0; rim.pick = i;
+    if (!rim.missed) firstTry++;
     stars = Math.min(5, stars + 1); mood = 'happy';
     chime(); say('p-ratt', { now: true });
     fly = { i: i, t: 0 };
   } else {
     rim.wrong = i; rim.wrongT = 0;
+    if (!rim.missed) { rim.missed = true; report('hint'); }
     bleepNo(); say('p-nej', { now: true });
     setTimeout(function () { if (rim && !rim.solved) say('w-' + rim.target); }, 1400);
   }
@@ -46,12 +53,13 @@ function pickRimma(i) {
 // ---------------------------------------------------------------- stavelser
 function startStavelse() {
   screen = 'stavelse'; round = 0; syl = null; rim = null; fly = null;
+  firstTry = 0; report('round_start');
   nextStavelse();
 }
 
 function nextStavelse() {
   round++;
-  if (round > 8) { screen = 'done'; mood = 'happy'; chime(); say('p-bra', { now: true }); return; }
+  if (round > 8) { if (screen !== 'done') report('round_done', Math.round(firstTry * 100 / 8)); screen = 'done'; mood = 'happy'; chime(); say('p-bra', { now: true }); return; }
   const pool = shuffle(SYL_WORDS.slice());
   const word = pool[0];
   syl = {
@@ -79,10 +87,12 @@ function dropSyl(x, y) {
   const n = WORDS[syl.word].syl;
   if (b + 1 === n) {
     syl.solved = true; syl.solvedT = 0; syl.placed = b; syl.drag = false;
+    if (!syl.missed) firstTry++;
     stars = Math.min(5, stars + 1); mood = 'happy';
     drumSound(n); say('p-ratt', { now: true });
   } else {
     syl.wrong = b; syl.wrongT = 0; syl.drag = false;
+    if (!syl.missed) { syl.missed = true; report('hint'); }
     bleepNo(); say('p-nej', { now: true });
     setTimeout(function () { if (syl && !syl.solved) say('w-' + syl.word); }, 1500);
   }
@@ -91,12 +101,13 @@ function dropSyl(x, y) {
 // ---------------------------------------------------------------- första ljudet
 function startLjud() {
   screen = 'ljud'; round = 0; ljud = null; rim = null; syl = null; fly = null;
+  firstTry = 0; report('round_start');
   nextLjud();
 }
 
 function nextLjud() {
   round++;
-  if (round > 8) { screen = 'done'; mood = 'happy'; chime(); say('p-bra', { now: true }); return; }
+  if (round > 8) { if (screen !== 'done') report('round_done', Math.round(firstTry * 100 / 8)); screen = 'done'; mood = 'happy'; chime(); say('p-bra', { now: true }); return; }
   const grupp = LJUD_GRUPPER[Math.floor(Math.random() * LJUD_GRUPPER.length)];
   const par = shuffle(grupp.slice());
   const target = par[0], answer = par[1];
@@ -115,10 +126,12 @@ function pickLjud(i) {
   const w = ljud.choices[i];
   if (w === ljud.answer) {
     ljud.solved = true; ljud.solvedT = 0; ljud.pick = i;
+    if (!ljud.missed) firstTry++;
     stars = Math.min(5, stars + 1); mood = 'happy';
     chime(); say('p-ratt', { now: true });
   } else {
     ljud.wrong = i; ljud.wrongT = 0;
+    if (!ljud.missed) { ljud.missed = true; report('hint'); }
     bleepNo(); say('p-nej', { now: true });
     setTimeout(function () { if (ljud && !ljud.solved) say('w-' + ljud.target); }, 1400);
   }
